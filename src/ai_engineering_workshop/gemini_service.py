@@ -3,7 +3,7 @@ import math
 from google import genai
 from google.genai import types
 
-from ai_engineering_workshop.gemini_client import GEMINI_MODEL
+from ai_engineering_workshop.config.model_config import GEMINI_MODEL
 from ai_engineering_workshop.models.generation_result import GenerationResult
 
 

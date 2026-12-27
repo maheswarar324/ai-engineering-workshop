@@ -174,9 +174,7 @@ Review:
 Return one label: positive, negative or neutral.
 """
 
-prompt = template.format(
-    review="The delivery was late and the packaging was damaged."
-)
+prompt = template.format(review="The delivery was late and the packaging was damaged.")
 ```
 
 Benefits include:

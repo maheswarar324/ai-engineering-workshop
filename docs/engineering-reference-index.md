@@ -10,6 +10,9 @@ notes for the AI Engineering Workshop.
     architecture and the practical Gemini integration.
 2.  [Prompt Engineering](02-prompt-engineering.md) -- prompt structure,
     prompting techniques, templates, evaluation utilities and testing.
+3.  [LLM Evaluation](03-llm-evaluation.md) -- deterministic evaluation,
+    evaluation datasets, human rubric assessment and the planned
+    LLM-as-a-Judge implementation.
 
 ## Documentation approach
 

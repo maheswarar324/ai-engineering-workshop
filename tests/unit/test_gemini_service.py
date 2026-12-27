@@ -3,7 +3,7 @@ from unittest.mock import MagicMock
 import pytest
 from google.genai import types
 
-from ai_engineering_workshop.gemini_client import GEMINI_MODEL
+from ai_engineering_workshop.config.model_config import GEMINI_MODEL
 from ai_engineering_workshop.gemini_service import GeminiService
 from ai_engineering_workshop.models.generation_result import GenerationResult
 

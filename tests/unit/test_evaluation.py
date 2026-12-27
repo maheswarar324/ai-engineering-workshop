@@ -1,6 +1,11 @@
+# uv run pytest tests/unit/test_evaluation.py -v
+
 import pytest
 
 from ai_engineering_workshop.evaluation.accuracy import calculate_accuracy
+from ai_engineering_workshop.evaluation.concept_coverage import (
+    calculate_concept_coverage,
+)
 from ai_engineering_workshop.evaluation.consistency import calculate_consistency
 from ai_engineering_workshop.evaluation.output_validation import validate_json_output
 
@@ -66,3 +71,53 @@ def test_validate_json_output_returns_false_when_json_is_not_an_object():
     response = '["positive", "negative"]'
 
     assert validate_json_output(response, {"sentiment"}) is False
+
+
+# Concept coverage evaluation
+
+
+@pytest.mark.parametrize(
+    ("expected_concepts", "response", "expected"),
+    [
+        (
+            ("function", "wraps another function", "behaviour"),
+            (
+                "A decorator is a function that wraps another function "
+                "to extend its behaviour."
+            ),
+            100.0,
+        ),
+        (
+            ("function", "wraps another function", "behaviour"),
+            "A decorator is a function that extends behaviour.",
+            pytest.approx(200 / 3),
+        ),
+        (
+            ("function", "behaviour"),
+            "A DECORATOR IS A FUNCTION THAT CHANGES BEHAVIOUR.",
+            100.0,
+        ),
+        ((), "Any response", 0.0),
+    ],
+)
+def test_calculate_concept_coverage(
+    expected_concepts,
+    response,
+    expected,
+):
+    assert calculate_concept_coverage(expected_concepts, response) == expected
+
+
+def test_calculate_concept_coverage_does_not_match_spelling_variants():
+    expected_concepts = (
+        "function",
+        "wraps another function",
+        "behaviour",
+    )
+    response = (
+        "A decorator is a function that wraps another function to modify its behavior."
+    )
+
+    result = calculate_concept_coverage(expected_concepts, response)
+
+    assert result == pytest.approx((2 / 3) * 100)  # (matched / total) × 100
