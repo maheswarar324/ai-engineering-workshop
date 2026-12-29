@@ -15,6 +15,15 @@ class RubricAssessment:
         if not self.expected_criteria:
             raise ValueError("Expected criteria cannot be empty.")
 
+        if any(
+            not criterion or not criterion.strip()
+            for criterion in self.expected_criteria
+        ):
+            raise ValueError("Expected criteria must not contain empty values.")
+
+        if len(self.expected_criteria) != len(set(self.expected_criteria)):
+            raise ValueError("Duplicate expected criteria are not allowed.")
+
         expected = set(self.expected_criteria)
         assessed = [result.criterion for result in self.criterion_scores]
         assessed_set = set(assessed)

@@ -95,3 +95,28 @@ def test_rubric_assessment_rejects_empty_expected_criteria():
             expected_criteria=(),
             criterion_scores=(),
         )
+
+
+def test_rubric_assessment_rejects_duplicate_expected_criteria():
+    with pytest.raises(ValueError, match="Duplicate expected criteria"):
+        RubricAssessment(
+            evaluation_id="EVAL-001",
+            expected_criteria=("correctness", "correctness"),
+            criterion_scores=(
+                EvaluationCriterionScore(
+                    "correctness",
+                    2,
+                    "Accurate.",
+                ),
+            ),
+        )
+
+
+@pytest.mark.parametrize("criterion", ["", "   "])
+def test_rubric_assessment_rejects_empty_expected_criteria_names(criterion):
+    with pytest.raises(ValueError, match="Expected criteria"):
+        RubricAssessment(
+            evaluation_id="EVAL-001",
+            expected_criteria=(criterion,),
+            criterion_scores=(),
+        )

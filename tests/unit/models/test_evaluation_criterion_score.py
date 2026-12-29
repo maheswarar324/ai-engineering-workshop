@@ -42,3 +42,33 @@ def test_evaluation_criterion_score_rejects_scores_outside_valid_range(score):
             score=score,
             explanation="Assessment explanation.",
         )
+
+
+@pytest.mark.parametrize("score", [1.5, 1.0, True, False])
+def test_evaluation_criterion_score_rejects_non_integer_scores(score):
+    with pytest.raises(TypeError, match="integer"):
+        EvaluationCriterionScore(
+            criterion="correctness",
+            score=score,
+            explanation="Assessment explanation.",
+        )
+
+
+@pytest.mark.parametrize("criterion", ["", "   "])
+def test_evaluation_criterion_score_rejects_empty_criterion(criterion):
+    with pytest.raises(ValueError, match="criterion"):
+        EvaluationCriterionScore(
+            criterion=criterion,
+            score=2,
+            explanation="Accurate.",
+        )
+
+
+@pytest.mark.parametrize("explanation", ["", "   "])
+def test_evaluation_criterion_score_rejects_empty_explanation(explanation):
+    with pytest.raises(ValueError, match="explanation"):
+        EvaluationCriterionScore(
+            criterion="correctness",
+            score=2,
+            explanation=explanation,
+        )
